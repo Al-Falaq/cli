@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use AlFalaq\Cli\Cli;
+use AlFalaq\Cli\RunResult;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$command = $argv[1] ?? '';
+$path = $argv[2] ?? '-';
+
+$raw = $path === '-' ? stream_get_contents(STDIN) : @file_get_contents($path);
+
+if ($raw === false) {
+    $message = sprintf('Unable to read bundle "%s".', $path);
+    $result = new RunResult(4, json_encode(['error' => $message], JSON_THROW_ON_ERROR));
+} else {
+    $result = Cli::default()->run($command, $raw);
+}
+
+fwrite(STDOUT, $result->stdout . "\n");
+
+if ($result->human !== '') {
+    fwrite(STDERR, $result->human . "\n");
+}
+
+exit($result->exitCode);

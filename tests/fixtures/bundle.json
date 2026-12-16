@@ -1,0 +1,9 @@
+{
+    "coordinates": [3.139, 101.6869],
+    "date": "2026-12-14",
+    "profile_id": "prayer.profile.legacy.jakim",
+    "dataset_ids": ["hijri.dataset.umm_al_qura.none.v1"],
+    "library_version": "0.7.0",
+    "schema_ids": ["alfalaq.prayer.outcome"],
+    "zone": "Asia/Kuala_Lumpur"
+}

@@ -1,0 +1,65 @@
+{
+    "name": "al-falaq/cli",
+    "description": "Deterministic al-falaq CLI with a reproducibility bundle.",
+    "keywords": ["islam", "prayer-times", "cli", "reproducibility", "al-falaq"],
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Al-Falaq maintainers",
+            "homepage": "https://github.com/Al-Falaq"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "al-falaq/al-falaq": "^0.7.0 || dev-main@dev"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "suggest": {
+        "al-falaq/locale": "Human-readable output labels.",
+        "al-falaq/hijri-data-saudi": "Explicit official Saudi dataset id in a bundle."
+    },
+    "autoload": {
+        "psr-4": {
+            "AlFalaq\\Cli\\": "src/"
+        },
+        "exclude-from-classmap": [
+            "tests/"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AlFalaq\\Cli\\Tests\\": "tests/"
+        }
+    },
+    "bin": ["bin/alfalaq"],
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "scripts": {
+        "lint": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null && php -l bin/alfalaq > /dev/null",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "stan": "phpstan analyse --memory-limit=1G --no-progress",
+        "test": "phpunit",
+        "test-unit": "phpunit --no-coverage",
+        "validate:strict": "composer validate --strict --no-check-publish",
+        "ci": [
+            "@validate:strict",
+            "@lint",
+            "@cs",
+            "@stan",
+            "@test"
+        ]
+    }
+}

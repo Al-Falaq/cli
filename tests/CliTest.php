@@ -20,7 +20,21 @@ final class CliTest extends TestCase
         $cli = Cli::default();
 
         foreach (['calculate', 'timetable', 'explain'] as $command) {
-            self::assertSame($cli->run($command, $bundle)->stdout, $cli->run($command, $bundle)->stdout);
+            $first = $cli->run($command, $bundle);
+            $second = $cli->run($command, $bundle);
+
+            self::assertSame($first->stdout, $second->stdout);
+
+            if ($command === 'explain') {
+                $decoded = self::decode($first->stdout);
+                $data = self::asArray($decoded['data']);
+                $metadata = self::asArray($data['metadata']);
+
+                self::assertSame('status=complete', $first->human);
+                self::assertSame('complete', $metadata['status']);
+            } else {
+                self::assertSame('', $first->human);
+            }
         }
     }
 

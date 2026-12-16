@@ -7,11 +7,12 @@ declare(strict_types=1);
 $config = (new PhpCsFixer\Config())
     ->setRules(['@PER' => true])
     ->setFinder(
-        PhpCsFixer\Finder::create()->in([
-            __DIR__ . '/src',
-            __DIR__ . '/tests',
-            __DIR__ . '/bin',
-        ]),
+        PhpCsFixer\Finder::create()
+            ->in([
+                __DIR__ . '/src',
+                __DIR__ . '/tests',
+            ])
+            ->append([__DIR__ . '/bin/alfalaq']),
     );
 
 return $config;

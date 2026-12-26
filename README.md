@@ -4,7 +4,7 @@
 [![Latest Version](https://img.shields.io/packagist/v/al-falaq/cli.svg)](https://packagist.org/packages/al-falaq/cli)
 [![Total Downloads](https://img.shields.io/packagist/dt/al-falaq/cli.svg)](https://packagist.org/packages/al-falaq/cli)
 [![PHP Version](https://img.shields.io/packagist/php-v/al-falaq/cli.svg)](https://www.php.net/)
-[![License](https://img.shields.io/packagist/l/al-falaq/cli.svg)](LICENSE)
+[![License](https://img.shields.io/github/license/Al-Falaq/cli.svg)](LICENSE)
 
 Deterministic command-line interface for
 [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq), with a complete

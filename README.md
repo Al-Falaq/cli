@@ -1,5 +1,10 @@
 # al-falaq/cli
 
+[![CI](https://github.com/Al-Falaq/cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Al-Falaq/cli/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-untagged-lightgrey.svg)](https://github.com/Al-Falaq/cli/tags)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4.svg)](https://www.php.net/)
+[![License](https://img.shields.io/github/license/Al-Falaq/cli.svg)](LICENSE)
+
 Deterministic command-line interface for
 [al-falaq/al-falaq](https://github.com/Al-Falaq/al-falaq), with a complete
 reproducibility bundle.
